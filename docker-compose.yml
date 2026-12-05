@@ -1,0 +1,74 @@
+services:
+  pagos-service:
+    build:
+      context: .
+      dockerfile: pagos-service/Dockerfile
+    container_name: pagos_service
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LOGZAI_INGEST_TOKEN: ${LOGZAI_INGEST_TOKEN:-}
+      LOGZAI_INGEST_ENDPOINT: ${LOGZAI_INGEST_ENDPOINT:-https://ingest.logzai.com}
+      LOGZAI_ENVIRONMENT: ${LOGZAI_ENVIRONMENT:-development}
+      SLOW_REQUEST_THRESHOLD_MS: ${SLOW_REQUEST_THRESHOLD_MS:-800}
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - estacionamiento-net
+
+  estacionamiento-service:
+    build:
+      context: .
+      dockerfile: estacionamiento-service/Dockerfile
+    container_name: estacionamiento_service
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LOGZAI_INGEST_TOKEN: ${LOGZAI_INGEST_TOKEN:-}
+      LOGZAI_INGEST_ENDPOINT: ${LOGZAI_INGEST_ENDPOINT:-https://ingest.logzai.com}
+      LOGZAI_ENVIRONMENT: ${LOGZAI_ENVIRONMENT:-development}
+      SLOW_REQUEST_THRESHOLD_MS: ${SLOW_REQUEST_THRESHOLD_MS:-800}
+      PAGOS_SERVICE_URL: http://pagos-service:8002
+      PAGOS_TIMEOUT_SECONDS: ${PAGOS_TIMEOUT_SECONDS:-2.5}
+    ports:
+      - "8001:8001"
+    depends_on:
+      pagos-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - estacionamiento-net
+
+  simulador:
+    build:
+      context: .
+      dockerfile: simulador/Dockerfile
+    container_name: estacionamiento_simulador
+    profiles: ["sim"]
+    environment:
+      ESTACIONAMIENTO_URL: http://estacionamiento-service:8001
+      PAGOS_URL: http://pagos-service:8002
+    depends_on:
+      estacionamiento-service:
+        condition: service_healthy
+      pagos-service:
+        condition: service_healthy
+    networks:
+      - estacionamiento-net
+
+networks:
+  estacionamiento-net:
+    driver: bridge
