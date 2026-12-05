@@ -216,13 +216,15 @@ Una vez ejecutado el simulador, espera unos segundos para que el procesador por 
 Guarda las capturas tomadas desde tu panel web de LogzAI dentro de `docs/screenshots/` con los siguientes nombres para que se muestren automáticamente aquí:
 
 ### 1. Contenedores en ejecución (`docker compose ps` y salida del simulador)
-![Ejecución en Docker Compose](docs/screenshots/01-docker-simulador.png)
+<img width="1917" height="1017" alt="Captura de pantalla 2026-12-04 222244" src="https://github.com/user-attachments/assets/2fe55ee1-7901-4ec6-82d1-639740172360" />
+<img width="1917" height="1002" alt="Captura de pantalla 2026-12-04 222257" src="https://github.com/user-attachments/assets/efc73dfc-93d5-4958-9ae2-69874aa5c8db" />
+
 
 ### 2. Vista general de logs estructurados en LogzAI (`INFO`, `WARNING`, `ERROR`)
-![Logs estructurados en LogzAI](docs/screenshots/02-logzai-logs.png)
+<img width="1852" height="962" alt="Captura de pantalla 2026-12-04 222421" src="https://github.com/user-attachments/assets/2f24461f-5c86-4b8c-a1d0-0a39f43b23ff" />
+
+
 
 ### 3. Detalle de advertencias por latencia y errores con *stack trace*
-![Errores y latencia en LogzAI](docs/screenshots/03-logzai-errores-latencia.png)
+<img width="1861" height="957" alt="Captura de pantalla 2026-12-04 222632" src="https://github.com/user-attachments/assets/90bcb1c4-e80b-401f-bf6a-59b879fd39cc" />
 
-### 4. Trazabilidad distribuida y análisis con IA / SQL en LogzAI
-![Trazas e insights IA en LogzAI](docs/screenshots/04-logzai-traza-ia.png)
